@@ -1,5 +1,5 @@
 import { createRestAPIClient } from 'masto';
-export { mastodon } from 'masto';
+export type { mastodon } from 'masto';
 
 /**
  * Masto.js client instance for the Mastodon API

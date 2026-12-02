@@ -1,19 +1,20 @@
-/// <reference types="vitest" />
 import { config } from 'dotenv';
-import { defineConfig } from 'vite';
-import tsconfigPaths from 'vite-tsconfig-paths';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-	plugins: [tsconfigPaths()],
+	resolve: {
+		tsconfigPaths: true,
+	},
 	test: {
 		alias: {
 			'@/': new URL('./src/', import.meta.url).pathname,
 		},
 		env: {
-			...config({ path: './.env.test' }).parsed,
+			...config({ path: './.env.test', quiet: true }).parsed,
 		},
 		coverage: {
 			provider: 'istanbul',
+			include: ['src/**/*.ts'],
 			exclude: [
 				'dist/**/*.*',
 				'src/**/*.spec.ts',

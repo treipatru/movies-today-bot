@@ -3,13 +3,23 @@ import { faker } from '@faker-js/faker';
 
 function generateAccount(): Status['account'] {
 	return {
-		acct: faker.internet.userName(),
+		acct: faker.internet.username(),
 		avatar: faker.image.avatar(),
 		avatarStatic: faker.image.avatar(),
 		bot: true,
 		createdAt: faker.date.past().toISOString(),
 		displayName: '',
 		emojis: [],
+		/**
+		 * masto (v8.0.1) types this key as `current_user`, but its response
+		 * transformer camel-cases every key, so at runtime it arrives as
+		 * `currentUser`. Mirror the runtime shape so round-tripped mocks match.
+		 */
+		featureApproval: {
+			automatic: ['public'],
+			manual: [],
+			currentUser: 'automatic',
+		} as unknown as Status['account']['featureApproval'],
 		fields: [],
 		followersCount: faker.number.int(),
 		followingCount: faker.number.int(),
@@ -23,7 +33,7 @@ function generateAccount(): Status['account'] {
 		roles: [],
 		statusesCount: faker.number.int(),
 		url: '',
-		username: faker.internet.userName(),
+		username: faker.internet.username(),
 	};
 }
 
@@ -48,6 +58,12 @@ export function generateStatus({
 		id: faker.number.int().toString(),
 		mediaAttachments: [],
 		mentions: [],
+		quoteApproval: {
+			automatic: ['public'],
+			manual: [],
+			currentUser: 'automatic',
+		},
+		quotesCount: faker.number.int(),
 		reblogsCount: faker.number.int(),
 		repliesCount: faker.number.int(),
 		sensitive: faker.datatype.boolean(),
