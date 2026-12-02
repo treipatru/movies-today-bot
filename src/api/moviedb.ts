@@ -5,6 +5,7 @@ import {
 	paginatedMoviesSchema,
 } from '@/types/moviedb.js';
 import * as process from 'node:process';
+import { z } from 'zod';
 
 /**
  * Endpoint wrapper for the Movie Database API
@@ -55,7 +56,7 @@ export async function getDiscoverMovie(
 	const { data, error } = paginatedMoviesSchema.safeParse(resJSON);
 
 	if (error) {
-		console.log(error.flatten());
+		console.log(z.flattenError(error));
 		throw new Error('Failed to parse response from MovieDB API');
 	}
 
